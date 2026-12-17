@@ -3,16 +3,12 @@ import sqlite3
 import json
 
 
-# DATABASE CONNECTION
-
 def get_connection():
     connection = sqlite3.connect("database/aura.db")
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA foreign_keys = ON")
     return connection
 
-
-# CONVERSATION HISTORY
 
 def create_table():
     connection = get_connection()
@@ -75,7 +71,6 @@ def clear_history():
     connection.commit()
     connection.close()
 
-# TASK MANAGEMENT
 
 def create_tasks_table():
     connection = get_connection()
@@ -142,8 +137,6 @@ def delete_task(task_id):
     connection.close()
 
 
-# LONG-TERM MEMORY
-
 def create_memories_table():
     connection = get_connection()
 
@@ -199,8 +192,6 @@ def delete_memory(memory_id):
     connection.close()
 
 
-# AGENTIC AI - DATABASE TABLES
-
 def create_agent_tables():
     connection = get_connection()
 
@@ -234,7 +225,6 @@ def create_agent_tables():
     connection.close()
 
 
-# CREATE A NEW AGENT RUN
 
 def create_agent_run(goal):
     connection = get_connection()
@@ -255,7 +245,6 @@ def create_agent_run(goal):
     return run_id
 
 
-# SAVE AN AGENT STEP
 
 def add_agent_step(run_id, step_number, tool_name, arguments):
     connection = get_connection()
@@ -287,7 +276,6 @@ def add_agent_step(run_id, step_number, tool_name, arguments):
     return step_id
 
 
-# UPDATE AN AGENT STEP
 
 def update_agent_step(step_id, status, result):
     connection = get_connection()
@@ -305,7 +293,6 @@ def update_agent_step(step_id, status, result):
     connection.close()
 
 
-# UPDATE AN AGENT RUN
 
 def update_agent_run(run_id, status, final_result=None):
     connection = get_connection()
@@ -323,7 +310,6 @@ def update_agent_run(run_id, status, final_result=None):
     connection.close()
 
 
-# GET ALL AGENT RUNS
 
 def get_agent_runs():
     connection = get_connection()
@@ -340,8 +326,6 @@ def get_agent_runs():
 
     return [dict(run) for run in runs]
 
-
-# GET STEPS FOR ONE AGENT RUN
 
 def get_agent_steps(run_id):
     connection = get_connection()
@@ -371,7 +355,7 @@ def get_agent_steps(run_id):
         result.append(step_data)
 
     return result
-# CHAT SESSIONS (GEMINI / CHATGPT STYLE)
+
 
 def create_chat_sessions_table():
     connection = get_connection()
@@ -384,7 +368,6 @@ def create_chat_sessions_table():
         )
     """)
 
-    # Safely add session_id column to existing conversations table
     columns = [
         row["name"]
         for row in connection.execute("PRAGMA table_info(conversations)").fetchall()

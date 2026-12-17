@@ -5,8 +5,6 @@ const sendButton = document.getElementById("send-btn");
 let currentSessionId = null;
 
 
-// NAVIGATION
-
 function showSection(section, element) {
     document.querySelectorAll("nav a").forEach(link => link.classList.remove("active"));
     if (element) element.classList.add("active");
@@ -23,9 +21,6 @@ function showSection(section, element) {
     if (section === "agent") loadAgentRuns();
 }
 
-
-// NEW CHAT
-
 function newChat() {
     currentSessionId = null;
     chatArea.innerHTML = "";
@@ -35,8 +30,6 @@ function newChat() {
     loadSessions();
 }
 
-
-// RENDER MARKDOWN + COPY BUTTON ON CODE BLOCKS
 
 function renderMessageContent(container, text, isAI) {
     if (isAI && typeof marked !== "undefined") {
@@ -66,9 +59,6 @@ function addMessage(message, type) {
     chatArea.appendChild(el);
     chatArea.scrollTop = chatArea.scrollHeight;
 }
-
-
-// SEND CHAT MESSAGE
 
 async function sendMessage() {
     const message = userInput.value.trim();
@@ -125,8 +115,6 @@ userInput.addEventListener("keydown", function(event) {
     }
 });
 
-
-// TASKS DASHBOARD
 
 async function loadTasksDashboard() {
     const list = document.getElementById("tasks-list");
@@ -209,8 +197,6 @@ async function createTaskFromUI() {
 }
 
 
-// PDF UPLOAD & QA
-
 let uploadedDocument = false;
 
 document.getElementById("pdf-file").addEventListener("change", function() {
@@ -290,8 +276,6 @@ async function askPDFQuestion() {
 }
 
 
-// WEB RESEARCH
-
 async function startResearch() {
     const query = document.getElementById("research-query").value.trim();
     const button = document.getElementById("research-btn");
@@ -336,8 +320,6 @@ async function startResearch() {
 }
 
 
-// MEMORY DASHBOARD
-
 async function loadMemories() {
     const memoryList = document.getElementById("memory-list");
     const status = document.getElementById("memory-status");
@@ -380,8 +362,6 @@ async function loadMemories() {
     }
 }
 
-
-// AGENTIC AI + EXECUTION DASHBOARD
 
 async function runAgent() {
     const goal = document.getElementById("agent-goal").value.trim();
@@ -494,8 +474,6 @@ async function loadAgentRuns() {
 }
 
 
-// VOICE ASSISTANT
-
 const VOICE_LANG = "en-IN";
 
 function startVoiceInput() {
@@ -553,8 +531,6 @@ function stopSpeaking() {
     if (stopBtn) stopBtn.hidden = true;
 }
 
-
-// CHAT SESSIONS SIDEBAR
 
 async function loadSessions() {
     try {

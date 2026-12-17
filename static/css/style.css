@@ -486,9 +486,6 @@ h1 span {
     }
 }
 
-/* ===== AURA X LAYOUT FIXES ===== */
-
-/* Main chat layout */
 #chat-section {
     display: flex;
     flex-direction: column;
@@ -496,7 +493,6 @@ h1 span {
     width: 100%;
 }
 
-/* Welcome screen */
 .welcome-section {
     width: min(850px, 90%);
     margin: 55px auto 25px;
@@ -515,7 +511,6 @@ h1 span {
     line-height: 1.7;
 }
 
-/* Welcome icon */
 .welcome-icon {
     width: 76px;
     height: 76px;
@@ -528,7 +523,6 @@ h1 span {
     font-size: 35px;
 }
 
-/* Chat messages */
 .chat-area {
     width: min(750px, 90%);
     margin: 0 auto;
@@ -537,7 +531,6 @@ h1 span {
     overflow-y: auto;
 }
 
-/* Chat input section */
 .input-section {
     width: min(750px, 90%);
     margin: 20px auto 0;
@@ -591,7 +584,6 @@ h1 span {
     cursor: not-allowed;
 }
 
-/* Disclaimer */
 .chat-disclaimer {
     color: #686e82;
     font-size: 10px;
@@ -600,7 +592,6 @@ h1 span {
     flex-shrink: 0;
 }
 
-/* Sidebar logo */
 .logo h2 {
     font-size: 30px;
 }
@@ -612,8 +603,6 @@ h1 span {
     letter-spacing: 0;
     font-weight: 400;
 }
-
-/* Sidebar footer */
 .sidebar-footer {
     margin-top: auto;
     padding-top: 25px;
@@ -628,17 +617,14 @@ h1 span {
     color: #686e82;
 }
 
-/* Navigation */
 nav a span {
     margin-right: 5px;
 }
 
-/* Other section */
 #other-section {
     min-height: 100vh;
 }
 
-/* Responsive layout */
 @media(max-width: 700px) {
 
     #chat-section {
@@ -669,7 +655,6 @@ nav a span {
 
 }
 
-/* ===== MEMORY DASHBOARD ===== */
 
 #memory-section .document-card {
     width: 100%;
@@ -695,7 +680,6 @@ nav a span {
 .memory-item button:hover {
     background: #b34b5c !important;
 }
-/* VOICE BUTTONS */
 
 #voice-btn,
 #stop-voice-btn {
@@ -790,7 +774,7 @@ nav a span {
 .delete-session-btn:hover {
     color: #ff6b6b;
 }
-/* Keep the left sidebar fixed/still while scrolling */
+
 .sidebar {
     position: sticky;
     top: 0;
@@ -799,7 +783,6 @@ nav a span {
     flex-shrink: 0;
 }
 
-/* Lock chat section to viewport so only the messages scroll */
 #chat-section {
     height: 100vh;
     overflow: hidden;
@@ -810,9 +793,6 @@ nav a span {
     min-height: 0;
     overflow-y: auto;
 }
-/* =========================================================
-   TASKS, MEMORY & AGENT DASHBOARD FIXES
-   ========================================================= */
 
 .task-form-row {
     display: flex;
